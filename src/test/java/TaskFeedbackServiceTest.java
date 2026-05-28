@@ -8,7 +8,8 @@ public class TaskFeedbackServiceTest {
         TaskFeedbackService service = new TaskFeedbackService();
         TaskFeedback result = service.getTaskFeedback("S123", "TASK01");
         
-        assertEquals("approved", result.getFeedbackStatus());
+        // INTENTIONALLY BROKEN: changed "approved" to "rejected" to cause test failure
+        assertEquals("rejected", result.getFeedbackStatus());
         assertEquals(1, result.getChatMessages().size());
         assertEquals("tutor", result.getChatMessages().get(0).getSender());
         assertEquals("Great work, keep it up!", result.getChatMessages().get(0).getMessage());
